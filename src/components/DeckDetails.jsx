@@ -1,4 +1,4 @@
-import useState from 'react';
+import { useState } from 'react';
 const DeckDetails = ({Decks}) =>{
     const [DeckName, setDeckName] = useState('');
     const [Description, setDescription] = useState('');
