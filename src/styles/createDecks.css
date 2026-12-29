@@ -87,8 +87,13 @@
   --stats-min: 150px;         /* minimum width of one stat tile */
   --stats-gap: 16px;
 }
-
+body{
+    box-sizing: border-box;
+}
 /*Deck Details styles*/
+aside{
+    box-sizing: border-box;
+}
 aside h2{
     font-family: 'Pally-Regular';
     color:var(--color-sand);
@@ -96,9 +101,43 @@ aside h2{
 form label{
    display: block;
 }
+form label input{
+    padding: 8px;
+}
+form label textarea{
+    height: 100px;
+    padding: 8px;
+}
+.form-instructions{
+    color:var(--color-sand);
+    font-family:'Pally-Regular';
+    margin: 8px 0;
+}
+.save-deck-btn{
+    background-color:var(--color-blue);
+    border: 1px solid transparent;
+    padding: 8px 16px;
+    color:var(--color-white);
+    border-radius:var(--radius-bar-lg);
+    display:block;
+    width: 100%;
+}
+.cancel-btn{
+    background-color:var(--color-charcoal);
+    border: 1px solid var(--border-soft);
+}
+hr{
+    background-color:var(--border-soft);
+    border: none;
+    height: 1px;
+    margin: 0;
+}
 form label input, form label textarea{
     display: block;
     width: 100%;
+    box-sizing: border-box;
     background-color:var(--color-charcoal);
-    border: 1px solid black;
+    border: 1px solid var(--border-soft);
+    border-radius:var(--radius-control);
+    margin-bottom: 8px;
 }

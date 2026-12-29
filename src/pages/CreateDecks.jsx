@@ -2,14 +2,14 @@ import DeckDetails from '../components/DeckDetails';
 import DeckCardList from '../components/DeckCardList';
 import AddCard from '../components/AddCard';
 import '../styles/createDecks.css'
-const CreateDeck = ()=>{
+const CreateDeck = ({Decks, deckSetter})=>{
     return <main>
     <header>
     <h1>Create Deck</h1>
     <p>Name your cards then add the cards you want to study</p>
     </header>
     <section>
-        <DeckDetails />
+        <DeckDetails Decks={Decks} deckSetter={deckSetter} />
         <section>
         <AddCard />
         <DeckCardList />
