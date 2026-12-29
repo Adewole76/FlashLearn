@@ -11,7 +11,9 @@ const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter})=>{
     <section>
         <DeckDetails 
         Decks={Decks} 
-        deckSetter={deckSetter} 
+        deckSetter={deckSetter}
+        Cards = {Cards}
+        cardsSetter = {cardsSetter} 
         />
         <section>
         <AddCard  

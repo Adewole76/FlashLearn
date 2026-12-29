@@ -6,14 +6,7 @@ import CreateDecks from './pages/CreateDecks';
 import Navigation from './components/Navbar';
 
 function App() {
-   const [Decks, setDecks] = useState([
-    {
-      id:23,
-      DeckName:'React stuff',
-      TotalCards:34,
-      KnownCards: 23
-    }
-   ]);
+   const [Decks, setDecks] = useState([]);
   const [Cards, setCards] = useState([]);
   const [userStats, setUserStats] = useState([ 
     {
