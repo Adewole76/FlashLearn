@@ -127,7 +127,7 @@
   background-color: var(--bg-page);
   box-sizing: border-box;
 } 
-nav {
+nav, nav ul a {
   color:var(--color-sand);
   font-family: 'Pally-Regular', ;
 }

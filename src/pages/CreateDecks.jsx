@@ -1,8 +1,14 @@
 import DeckDetails from '../components/DeckDetails';
-import DeckCardList from '../components/DeckCardList';
 import AddCard from '../components/AddCard';
 import '../styles/createDecks.css'
 const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter})=>{
+
+
+      const UniqueIdGenerator = () => {
+      const uniqueId = "id" + Math.random().toString(16).slice(2)
+      return uniqueId
+      }
+
     return <main>
     <header>
     <h1>Create Deck</h1>
@@ -10,16 +16,17 @@ const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter})=>{
     </header>
     <section>
         <DeckDetails 
+        uniqueidgenerator = {UniqueIdGenerator}
         Decks={Decks} 
         deckSetter={deckSetter}
         Cards = {Cards}
         cardsSetter = {cardsSetter} 
         />
         <section>
-        <AddCard  
+        <AddCard 
+        uniqueidgenerator = {UniqueIdGenerator} 
         Cards = {Cards}
         cardsSetter={cardsSetter}/>
-        <DeckCardList />
         </section>
     </section>
     </main>

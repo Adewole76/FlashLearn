@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react';
-const DeckDetails = ({Decks, Cards, deckSetter,cardsSetter}) =>{
+const DeckDetails = ({Decks, deckSetter, uniqueidgenerator}) =>{
     const [deckName, setDeckName] = useState('');
     const [description, setDescription] = useState('');
-    const UniqueIdGenerator = () => {
-      const uniqueId = "id" + Math.random().toString(16).slice(2)
-      return uniqueId
-    }
-    const deckid = UniqueIdGenerator()
+
+
+     const deckid = uniqueidgenerator()
     
-    const handleSubmit = ( deckName, description, totalCards, knownCards) => {
+    const createNewDeck = ( deckName, description, totalCards, knownCards) => {
        const newDeckObject = {
         id: deckid,
         DeckName: deckName,
@@ -19,11 +17,13 @@ const DeckDetails = ({Decks, Cards, deckSetter,cardsSetter}) =>{
        const updatedDeckArray = [newDeckObject, ...Decks]
        deckSetter(updatedDeckArray);
     }
+
+  
     useEffect(()=> {
         console.log(Decks)
     },[Decks])
     return <aside>
-     <h2>Deck Details</h2>
+     <h2>Deck details</h2>
      <form>
         <label>
             Deck Name
@@ -35,7 +35,7 @@ const DeckDetails = ({Decks, Cards, deckSetter,cardsSetter}) =>{
         </label>
         <hr></hr>
         <p className="form-instructions">placeholder text</p>
-        <button type="button" onClick={()=> handleSubmit(deckName, description, 45, 56)} className="save-deck-btn">Save Deck</button>
+        <button type="button" onClick={()=> createNewDeck(deckName, description, 45, 56)} className="save-deck-btn">Save Deck</button>
         <button className="cancel-btn">Cancel</button>
      </form>
     </aside>

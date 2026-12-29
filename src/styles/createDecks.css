@@ -90,13 +90,28 @@
 body{
     box-sizing: border-box;
 }
+header{
+    margin: 16px 0;
+}
+h1{
+    color:var(--color-sand);
+    font-family:'Pally-Regular';
+    margin: 0;
+}
+header p{
+    color:var(--color-sand);
+    font-family:'Pally-Regular';
+    margin:8px 0 0 0;
+}
 /*Deck Details styles*/
 aside{
     box-sizing: border-box;
+    padding: 16px;
 }
 aside h2{
     font-family: 'Pally-Regular';
     color:var(--color-sand);
+    margin: 0 0 16px 0;
 }
 form label{
    display: block;
@@ -125,6 +140,12 @@ form label textarea{
 .cancel-btn{
     background-color:var(--color-charcoal);
     border: 1px solid var(--border-soft);
+    padding: 8px;
+    width: 100%;
+    margin-top: 8px;
+    border-radius:var(--radius-bar-lg);
+    color:var(--color-sand);
+    font-family:'Pally-Regular'
 }
 hr{
     background-color:var(--border-soft);
