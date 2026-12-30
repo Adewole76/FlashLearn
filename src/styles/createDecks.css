@@ -115,6 +115,8 @@ aside h2{
 }
 form label{
    display: block;
+   color:var(--color-sand);
+   font-family: 'Pally-Regular';
 }
 form label input{
     padding: 8px;
@@ -161,4 +163,24 @@ form label input, form label textarea{
     border: 1px solid var(--border-soft);
     border-radius:var(--radius-control);
     margin-bottom: 8px;
+}
+h3{
+    color:var(--color-sand);
+    font-family:'Pally-Regular';
+}
+.add-class-footer{
+    display:flex;
+    justify-content: space-between;
+}
+.add-class-footer p{
+    font-family:'Pally-Regular';
+    color:var(--color-sand);
+}
+.add-class-footer button{
+    align-self: center;
+    background-color:var(--color-blue);
+    padding: 12px 16px;
+    color:var(--color-white);
+    border: 1px solid transparent;
+    border-radius:var(--radius-bar-lg);
 }

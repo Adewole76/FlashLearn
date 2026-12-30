@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react';
-const DeckDetails = ({Decks, deckSetter, uniqueidgenerator}) =>{
+const DeckDetails = ({Decks, deckSetter, deckid}) =>{
     const [deckName, setDeckName] = useState('');
     const [description, setDescription] = useState('');
 
-
-     const deckid = uniqueidgenerator()
     
     const createNewDeck = ( deckName, description, totalCards, knownCards) => {
        const newDeckObject = {
