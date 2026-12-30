@@ -2,7 +2,7 @@ import DeckDetails from '../components/DeckDetails';
 import {useId} from 'react';
 import AddCard from '../components/AddCard';
 import '../styles/createDecks.css'
-const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter})=>{
+const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter, userSetter, userStats})=>{
 
 
     const deckid = useId()
@@ -17,6 +17,8 @@ const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter})=>{
         Decks={Decks} 
         deckSetter={deckSetter}
         Cards = {Cards}
+        userStats={userStats}
+        userSetter={userSetter}
         cardsSetter = {cardsSetter} 
         />
         <section>

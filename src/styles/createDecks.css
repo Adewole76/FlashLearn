@@ -106,12 +106,23 @@ header p{
 /*Deck Details styles*/
 aside{
     box-sizing: border-box;
-    padding: 16px;
+    padding: 20px;
 }
 aside h2{
     font-family: 'Pally-Regular';
     color:var(--color-sand);
     margin: 0 0 16px 0;
+}
+
+.add-card-form{
+    background-color:var(--bg-surface);
+    padding: 20px;
+    border-radius:var(--radius-panel);
+}
+.card-inputs-section{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap: 16px;
 }
 form label{
    display: block;

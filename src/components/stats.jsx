@@ -1,6 +1,6 @@
 import StatCard from "../components/StatCard";
-import {userStats} from "../assets/mockdata"
-const Stats = () => {
+const Stats = ({userStats}) => {
+  console.log(userStats)
     return (
       <section className='stat-cards-section'>
          {userStats.map(stat => {
