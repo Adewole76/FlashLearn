@@ -17,18 +17,26 @@ function App() {
       {
           statId: 2,
           statName: 'Decks',
-          statDetail: `${Decks.length}`
+          statDetail: Decks.length
       },
       {
           statId: 3,
           statName: 'Total Cards',
-          statDetail: `${Cards.length}`
+          statDetail: Cards.length
       },
       {
           statId: 4,
           statName: 'Cards to Review',
           statDetail:8
       }])
+
+    const updateStatDetail = (id, newDetail) => {
+    setUserStats((prevStats) =>
+      prevStats.map((stat) =>
+        stat.statId === id ? { ...stat, statDetail: newDetail } : stat
+      )
+    );
+  };
   return (
     <>
     <Navigation />
