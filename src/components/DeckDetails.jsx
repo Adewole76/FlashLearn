@@ -6,12 +6,12 @@ const DeckDetails = ({Decks, Cards, deckSetter, deckid, cardsSetter, updateStat}
     
     const navigate = useNavigate()
     
-    const createNewDeck = ( deckName, description, totalCards, knownCards) => {
+    const createNewDeck = ( deckName, description,) => {
        const newDeckObject = {
         id: deckid,
         DeckName: deckName,
-        TotalCards: totalCards,
-        KnownCards: knownCards,
+        TotalCards: Cards.filter(card => card.DeckId === deckid).length,
+        KnownCards: 0,
         Description:description
        }
        const updatedDeckArray = [newDeckObject, ...Decks]
@@ -48,7 +48,7 @@ const DeckDetails = ({Decks, Cards, deckSetter, deckid, cardsSetter, updateStat}
         </label>
         <hr></hr>
         <p className="form-instructions">placeholder text</p>
-        <button type="button" onClick={()=> createNewDeck(deckName, description, 45, 36)} className="save-deck-btn">Save Deck</button>
+        <button type="button" onClick={()=> createNewDeck(deckName, description)} className="save-deck-btn">Save Deck</button>
         <button type="button"onClick={() => cancelCreateDeck(deckid?deckid:placeid)}className="cancel-btn">Cancel</button>
      </form>
     </aside>
