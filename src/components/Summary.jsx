@@ -3,11 +3,11 @@ import '../styles/Summary.css';
 import DeckProgress from "../components/deckProgresses";
 import { mockRecent } from "../assets/mockdata";
 import RecentlyViewedDeck from "../components/RecentlyViewedDeck"
-const Summary = ({Decks}) => {
+const Summary = ({Decks, userStats}) => {
     return(
         <section>
             <h4>Summary</h4>
-            <Stats />
+            <Stats userStats={userStats}/>
             <section className="deck-summary-list">
               <h4>Mastery by Deck</h4>
                 {Decks.length > 0?<ul>

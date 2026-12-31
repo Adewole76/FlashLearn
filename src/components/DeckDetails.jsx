@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
-const DeckDetails = ({Decks, deckSetter, deckid}) =>{
+import { useNavigate } from "react-router";
+const DeckDetails = ({Decks, Cards, deckSetter, deckid, userSetter}) =>{
     const [deckName, setDeckName] = useState('');
     const [description, setDescription] = useState('');
-
+    
+    const navigate = useNavigate()
     
     const createNewDeck = ( deckName, description, totalCards, knownCards) => {
        const newDeckObject = {
@@ -14,15 +16,38 @@ const DeckDetails = ({Decks, deckSetter, deckid}) =>{
        }
        const updatedDeckArray = [newDeckObject, ...Decks]
        deckSetter(updatedDeckArray);
+       const updatedUserStats = [ 
+    {
+          statId: 1,
+          statName: 'Overall mastery',
+          statDetail: `${Cards.filter(card => card.IsKnown !== false).length / Cards.length * 100}%` 
+      },
+      {
+          statId: 2,
+          statName: 'Decks',
+          statDetail: Decks.length
+      },
+      {
+          statId: 3,
+          statName: 'Total Cards',
+          statDetail: `${Cards.length}`
+      },
+      {
+          statId: 4,
+          statName: 'Cards to Review',
+          statDetail:`${Cards.filter(card => card.IsKnown !== false).length}`
+      }]
+       userSetter(updatedUserStats);
+       navigate("/")
     }
 
   
     useEffect(()=> {
-        console.log(Decks)
+        console.log(Decks.length);
     },[Decks])
     return <aside>
      <h2>Deck details</h2>
-     <form>
+     <form class="save-deck-form">
         <label>
             Deck Name
             <input placeholder="Name your Deck" name="deckName" onChange={(e)=>setDeckName(e.target.value)} value={deckName} />
@@ -33,7 +58,7 @@ const DeckDetails = ({Decks, deckSetter, deckid}) =>{
         </label>
         <hr></hr>
         <p className="form-instructions">placeholder text</p>
-        <button type="button" onClick={()=> createNewDeck(deckName, description, 45, 56)} className="save-deck-btn">Save Deck</button>
+        <button type="button" onClick={()=> createNewDeck(deckName, description, 45, 36)} className="save-deck-btn">Save Deck</button>
         <button className="cancel-btn">Cancel</button>
      </form>
     </aside>

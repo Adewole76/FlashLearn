@@ -12,24 +12,31 @@ function App() {
     {
           statId: 1,
           statName: 'Overall mastery',
-          statDetail: `${Cards.filter(card => card.IsKnown !== false).length / Cards.length * 100}%` 
+          statDetail: 9 
       },
       {
           statId: 2,
           statName: 'Decks',
-          statDetail: `${Decks.length}`
+          statDetail: Decks.length
       },
       {
           statId: 3,
           statName: 'Total Cards',
-          statDetail: `${Cards.length}`
+          statDetail: Cards.length
       },
       {
           statId: 4,
           statName: 'Cards to Review',
-          statDetail:`${Cards.filter(card => card.IsKnown !== false).length}`
-      }]
-    )
+          statDetail:8
+      }])
+
+    const updateStatDetail = (id, newDetail) => {
+    setUserStats((prevStats) =>
+      prevStats.map((stat) =>
+        stat.statId === id ? { ...stat, statDetail: newDetail } : stat
+      )
+    );
+  };
   return (
     <>
     <Navigation />
@@ -42,7 +49,12 @@ function App() {
      Cards ={Cards}
      cardsSetter={setCards}
      />}/>
-     <Route path="/createDecks" element={<CreateDecks Decks ={Decks} deckSetter={setDecks} Cards ={Cards}
+     <Route path="/createDecks" element={<CreateDecks 
+     Decks ={Decks} 
+     deckSetter={setDecks} 
+     userStats={userStats}
+     userSetter = {setUserStats}
+     Cards ={Cards}
      cardsSetter={setCards}/> }/>
      </Routes>
     </>
