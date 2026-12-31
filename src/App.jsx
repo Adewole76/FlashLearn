@@ -46,12 +46,14 @@ function App() {
      deckSetter={setDecks}
      userStats={userStats}
      userSetter = {setUserStats}
+     updateStat = {updateStatDetail}
      Cards ={Cards}
      cardsSetter={setCards}
      />}/>
      <Route path="/createDecks" element={<CreateDecks 
      Decks ={Decks} 
      deckSetter={setDecks} 
+     updateStat = {updateStatDetail}
      userStats={userStats}
      userSetter = {setUserStats}
      Cards ={Cards}

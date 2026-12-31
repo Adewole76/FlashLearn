@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from "react-router";
-const DeckDetails = ({Decks, Cards, deckSetter, deckid, userSetter}) =>{
+const DeckDetails = ({Decks, Cards, deckSetter, deckid, userSetter, updateStat}) =>{
     const [deckName, setDeckName] = useState('');
     const [description, setDescription] = useState('');
     
@@ -16,34 +16,13 @@ const DeckDetails = ({Decks, Cards, deckSetter, deckid, userSetter}) =>{
        }
        const updatedDeckArray = [newDeckObject, ...Decks]
        deckSetter(updatedDeckArray);
-       const updatedUserStats = [ 
-    {
-          statId: 1,
-          statName: 'Overall mastery',
-          statDetail: `${Cards.filter(card => card.IsKnown !== false).length / Cards.length * 100}%` 
-      },
-      {
-          statId: 2,
-          statName: 'Decks',
-          statDetail: Decks.length
-      },
-      {
-          statId: 3,
-          statName: 'Total Cards',
-          statDetail: `${Cards.length}`
-      },
-      {
-          statId: 4,
-          statName: 'Cards to Review',
-          statDetail:`${Cards.filter(card => card.IsKnown !== false).length}`
-      }]
-       userSetter(updatedUserStats);
-       navigate("/")
+       updateStat(2, updatedDeckArray.length)
+       //navigate("/")
     }
 
   
     useEffect(()=> {
-        console.log(Decks.length);
+        console.log(Decks);
     },[Decks])
     return <aside>
      <h2>Deck details</h2>

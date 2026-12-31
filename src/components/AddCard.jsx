@@ -1,6 +1,6 @@
 import CardDescription from './CardDescription'; 
 import { useState, useEffect } from 'react';
-const AddCard = ({Cards, cardsSetter, deckid}) => {
+const AddCard = ({Cards, cardsSetter, deckid, updateStat}) => {
     const [inputCardFront, setCardFront] = useState('')
     const [inputCardBack, setCardBack] = useState('')
         const createCardId = () => {
@@ -16,7 +16,8 @@ const AddCard = ({Cards, cardsSetter, deckid}) => {
               IsKnown: false
             }
             const updatedCardsArray = [newCardObject, ...Cards]
-            cardsSetter(updatedCardsArray)
+            cardsSetter(updatedCardsArray);
+            updateStat(3, updatedCardsArray.length);
         }
         useEffect(()=> {
             console.log(Cards)
