@@ -6,6 +6,10 @@ const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter, userSetter, userStat
 
 
     const deckid = useId()
+    const deckCardsList = () => {
+        const deckCards = Cards.filter(card => card.DeckId === deckid)
+        return deckCards
+    }
     return <main>
     <header>
     <h1>Create Deck</h1>
@@ -27,6 +31,7 @@ const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter, userSetter, userStat
         deckid = {deckid} 
         updateStat={updateStat}
         Cards = {Cards}
+        deckCardsList = {deckCardsList}
         cardsSetter={cardsSetter}/>
         </section>
     </section>

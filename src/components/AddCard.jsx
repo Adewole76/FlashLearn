@@ -1,12 +1,13 @@
 import CardDescription from './CardDescription'; 
 import { useState, useEffect } from 'react';
-const AddCard = ({Cards, cardsSetter, deckid, updateStat}) => {
+const AddCard = ({Cards, cardsSetter, deckid, updateStat, deckCardsList}) => {
     const [inputCardFront, setCardFront] = useState('')
     const [inputCardBack, setCardBack] = useState('')
         const createCardId = () => {
         const uniqueCardId = crypto.randomUUID();
         return uniqueCardId
     }   
+    const particularCards = deckCardsList()
      const createNewCards = (frontOfCard, backOfCard) => {
             const newCardObject = {
               DeckId: deckid, 
@@ -19,9 +20,7 @@ const AddCard = ({Cards, cardsSetter, deckid, updateStat}) => {
             cardsSetter(updatedCardsArray);
             updateStat(3, updatedCardsArray.length);
         }
-        useEffect(()=> {
-            console.log(Cards)
-        },[Cards])
+        
     return <section>
       
         <form className="add-card-form">
@@ -45,9 +44,20 @@ const AddCard = ({Cards, cardsSetter, deckid, updateStat}) => {
         <section>
             <h4>Cards in this deck</h4>
           <section className="card-list-section">
+           {particularCards.length > 0 ? (
             <ul>
-
+            {particularCards.map((card) => (
+                <CardDescription
+                key={card.cardId}
+                frontOfCard={card.FrontOfCard}
+                backOfCard={card.BackOfCard}
+                cardIsknown={card.IsKnown}
+                />
+            ))}
             </ul>
+            ) : <div className="empty-decks">
+                <p>No cards in this deck</p>
+                </div>}
             </section>
         </section>
     </section>

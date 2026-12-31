@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from "react-router";
-const DeckDetails = ({Decks, Cards, deckSetter, deckid, userSetter, updateStat}) =>{
+const DeckDetails = ({Decks, Cards, deckSetter, deckid, cardsSetter, updateStat}) =>{
     const [deckName, setDeckName] = useState('');
     const [description, setDescription] = useState('');
     
@@ -17,9 +17,20 @@ const DeckDetails = ({Decks, Cards, deckSetter, deckid, userSetter, updateStat})
        const updatedDeckArray = [newDeckObject, ...Decks]
        deckSetter(updatedDeckArray);
        updateStat(2, updatedDeckArray.length)
-       //navigate("/")
+       navigate("/")
     }
+    const placeid ='dddddd'
 
+    const cancelCreateDeck = (id) => {
+     if(Decks.some(deck => deck.id === id)){
+        navigate("/")
+     }else{
+        const updatedCards = Cards.filter(card => card.DeckId !== id)
+        cardsSetter(updatedCards);
+        updateStat(3, updatedCards.length)
+        navigate("/")
+     }
+    }
   
     useEffect(()=> {
         console.log(Decks);
@@ -38,7 +49,7 @@ const DeckDetails = ({Decks, Cards, deckSetter, deckid, userSetter, updateStat})
         <hr></hr>
         <p className="form-instructions">placeholder text</p>
         <button type="button" onClick={()=> createNewDeck(deckName, description, 45, 36)} className="save-deck-btn">Save Deck</button>
-        <button className="cancel-btn">Cancel</button>
+        <button type="button"onClick={() => cancelCreateDeck(deckid?deckid:placeid)}className="cancel-btn">Cancel</button>
      </form>
     </aside>
 }

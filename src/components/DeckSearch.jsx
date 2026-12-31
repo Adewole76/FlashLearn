@@ -8,7 +8,7 @@ const DeckSearch = ({Decks}) => {
         <p></p>
         </section>
         <input className="deck-search-input" placeholder="Search decks" name="" />
-        {Decks.length > 0 ?Decks.map(deck => {
+        {Decks.length > 0 ? Decks.map(deck => {
           return <DeckCard 
           key = {deck.id}
           name = {deck.DeckName}
