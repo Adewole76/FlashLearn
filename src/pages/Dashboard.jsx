@@ -1,5 +1,5 @@
 import Board from '../components/Board'
-const Dashboard = ({Decks, userStats}) => {
+const Dashboard = ({Decks, userStats, Cards, cardsSetter}) => {
     return(
         <main>
         <header className="dash-header">
@@ -9,7 +9,11 @@ const Dashboard = ({Decks, userStats}) => {
            </section>
            <button>Create Deck</button>
         </header>
-        <Board Decks= {Decks} userStats={userStats}/>
+        <Board 
+        Decks= {Decks} 
+        Cards = {Cards}
+        cardSetter = {cardsSetter}
+        userStats={userStats}/>
         </main>
     )
 }

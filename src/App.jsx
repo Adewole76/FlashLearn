@@ -12,7 +12,7 @@ function App() {
     {
           statId: 1,
           statName: 'Overall mastery',
-          statDetail: 9 
+          statDetail: Cards.filter(card => card.IsKnown === true).length / Cards.length * 100
       },
       {
           statId: 2,
@@ -27,7 +27,7 @@ function App() {
       {
           statId: 4,
           statName: 'Cards to Review',
-          statDetail:8
+          statDetail:Cards.filter(card => card.IsKnown !== true).length
       }])
 
     const updateStatDetail = (id, newDetail) => {

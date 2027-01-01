@@ -3,11 +3,14 @@ import '../styles/Summary.css';
 import DeckProgress from "../components/deckProgresses";
 import { mockRecent } from "../assets/mockdata";
 import RecentlyViewedDeck from "../components/RecentlyViewedDeck"
-const Summary = ({Decks, userStats}) => {
+const Summary = ({Decks, userStats, Cards, cardsSetter}) => {
     return(
         <section>
             <h4>Summary</h4>
-            <Stats userStats={userStats}/>
+            <Stats 
+            Cards = {Cards}
+            cardsSetter = {cardsSetter}
+            userStats={userStats}/>
             <section className="deck-summary-list">
               <h4>Mastery by Deck</h4>
                 {Decks.length > 0?<ul>
@@ -18,8 +21,8 @@ const Summary = ({Decks, userStats}) => {
                     TotalCards = {item.TotalCards}
                     KnownCards = {item.KnownCards}
                     />
-                  })}</ul>:<div>
-                    <p>No Progress to show yet</p>
+                  })}</ul>:<div className="progresses-empty-state">
+                    <p className="head-text">No Progress to show yet</p>
                     <p>Each decks progress appears here once you've created a deck and started studying it</p>
                     </div>}
             </section>

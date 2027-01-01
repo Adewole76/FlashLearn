@@ -124,7 +124,7 @@
  h4{
     color:var(--color-sand);
     font-family: 'Pally-Regular';
-    margin: 0;
+    margin: 0 0 16px 0;
  }
  .stat-cards-section{
     display: grid;
@@ -218,4 +218,26 @@
    border-radius:var(--radius-control);
    font-family:'Pally-Regular';
    color:var(--color-sand);
+ }
+
+ .progresses-empty-state{
+  text-align: center;
+  padding: 24px;
+  border: 1px dotted var(--border-strong);
+  border-radius:var(--radius-panel);
+ }
+ .progresses-empty-state .head-text{
+    color:var(--color-sand);
+    font-family:'Pally-Regular';
+    font-size:var(--text-feature);
+    font-weight:bold;
+    margin: 0 auto 12px auto;
+ }
+ .progresses-empty-state p{
+  font-family:'Pally-Regular';
+  color:var(--color-sand);
+  font-size:var(--text-meta);
+  margin: 0 0 0 0;
+  max-width:350px;
+  margin: auto;
  }

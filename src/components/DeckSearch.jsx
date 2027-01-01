@@ -1,5 +1,5 @@
 import DeckCard from '../components/deckCard'
-import '../styles/DeckSearch.css'
+import '../styles/DeckSearch.css';
 const DeckSearch = ({Decks}) => {
     return(
         <aside>
@@ -17,9 +17,9 @@ const DeckSearch = ({Decks}) => {
           margins = {Decks.indexOf(deck) === Decks.length - 1 ? 0 : '12px'}
           />
         }):<div className="deckSearch-empty-state">
-            <img src="" alt=""></img>
-            <p>No Decks yet</p>
-            <p>A deck is a set of cards on one topic make your first one and it will show up here</p>
+            <img className="no-decks-img" src="/empty-folder.png" alt="no-decks-icon"></img>
+            <p class="head-text">No Decks yet</p>
+            <p>A deck is a set of cards on one topic. Make your first one and it will show up here</p>
             <button>Create your first deck</button>
         </div>}
         </aside>
