@@ -93,6 +93,11 @@ body{
 header{
     margin: 16px 0;
 }
+.main-decks-info{
+    display: grid;
+    grid-template-columns:350px 1fr;
+    column-gap:20px;
+}
 h1{
     color:var(--color-sand);
     font-family:'Pally-Regular';
@@ -194,4 +199,32 @@ h3{
     color:var(--color-white);
     border: 1px solid transparent;
     border-radius:var(--radius-bar-lg);
+}
+.cards-container{
+    background-color:var(--bg-surface);
+    padding: 20px;
+    border-radius:var(--radius-panel)
+}
+.empty-decks{
+    text-align: center;
+    border: 1px dotted var(--border-strong);
+    border-radius:var(--radius-panel);
+    padding: 20px;
+}
+.empty-decks img{
+    width: 50px;
+    height: 50px;
+}
+.empty-decks .head-text{
+    color:var(--color-sand);
+    font-family: 'Pally-Regular';
+    font-size:var(--text-subhead);
+}
+.empty-decks p{
+    color:var(--color-sand);
+    font-family:'Pally-Regular';
+    font-size:var(--text-meta);
+    max-width: 270px;
+    margin: 12px auto 0 auto;
+    width: 100%;
 }

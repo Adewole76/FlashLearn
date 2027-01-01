@@ -41,7 +41,7 @@ const AddCard = ({Cards, cardsSetter, deckid, updateStat, deckCardsList}) => {
                 <button className="add-card-btn" type="button" onClick={() => createNewCards(inputCardFront, inputCardBack)}>Add Card</button>
             </footer>
         </form>
-        <section>
+        <section class="cards-container">
             <h4>Cards in this deck</h4>
           <section className="card-list-section">
            {particularCards.length > 0 ? (
@@ -56,7 +56,9 @@ const AddCard = ({Cards, cardsSetter, deckid, updateStat, deckCardsList}) => {
             ))}
             </ul>
             ) : <div className="empty-decks">
-                <p>No cards in this deck</p>
+                <img src="/empty-folder.png"/>
+                <p class="head-text">No cards yet</p>
+                <p>Use the form above to add your first card. It will appear here</p>
                 </div>}
             </section>
         </section>

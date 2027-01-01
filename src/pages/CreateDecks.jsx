@@ -15,7 +15,7 @@ const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter, userSetter, userStat
     <h1>Create Deck</h1>
     <p>Name your cards then add the cards you want to study</p>
     </header>
-    <section>
+    <section className="main-decks-info">
         <DeckDetails 
         deckid = {deckid}
         Decks={Decks} 
@@ -26,7 +26,7 @@ const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter, userSetter, userStat
         userSetter={userSetter}
         cardsSetter = {cardsSetter} 
         />
-        <section>
+        <section className="add-card-section">
         <AddCard 
         deckid = {deckid} 
         updateStat={updateStat}

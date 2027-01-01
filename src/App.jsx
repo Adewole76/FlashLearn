@@ -12,7 +12,7 @@ function App() {
     {
           statId: 1,
           statName: 'Overall mastery',
-          statDetail: Cards.filter(card => card.IsKnown === true).length / Cards.length * 100
+          statDetail: Cards.length ? Cards.filter(card => card.IsKnown === true).length / Cards.length * 100 : 0
       },
       {
           statId: 2,
