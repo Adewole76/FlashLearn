@@ -3,7 +3,9 @@ import { useState, useEffect } from 'react';
 const AddCard = ({Cards, cardsSetter, deckid, updateStat, deckCardsList}) => {
     const [inputCardFront, setCardFront] = useState('')
     const [inputCardBack, setCardBack] = useState('')
-        const createCardId = () => {
+    const [CardFrontError, setCardFrontError] = useState(false);
+    const [CardBackError, setCardBackError] = useState(false);
+    const createCardId = () => {
         const uniqueCardId = crypto.randomUUID();
         return uniqueCardId
     }   
@@ -29,11 +31,13 @@ const AddCard = ({Cards, cardsSetter, deckid, updateStat, deckCardsList}) => {
             <label>
                 Front
                 <textarea placeholder="what do you to remember?" name='front of card' onChange={(e)=>setCardFront(e.target.value)} value={inputCardFront}></textarea>
+            <p className="front error-message"><img src="/exclamation.png" className="error-img" alt="warning-icon"/> Add the front of the card</p>
             </label>
 
             <label>
                 Back
                 <textarea placeholder="write the answer here" name='back of card' onChange={(e) => setCardBack(e.target.value)} value={inputCardBack}></textarea>
+            <p className="back error-message"><img src="/exclamation.png" className="error-img" alt="warning-icon"/> Add the back of the card</p>
             </label>
             </section>
             <footer className="add-class-footer">

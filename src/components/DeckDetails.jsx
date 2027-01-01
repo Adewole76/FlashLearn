@@ -3,11 +3,21 @@ import { useNavigate } from "react-router";
 const DeckDetails = ({Decks, Cards, deckSetter, deckid, cardsSetter, updateStat}) =>{
     const [deckName, setDeckName] = useState('');
     const [description, setDescription] = useState('');
-    
+    const [toggleNameError, setNameError] = useState(false);
+    const [toggleDescriptionError, setDescriptionError] = useState(false);
     const navigate = useNavigate()
     
     const createNewDeck = ( deckName, description,) => {
-       const newDeckObject = {
+      if(deckName === ''){
+         setNameError(true)
+         setDescriptionError(false)
+      }else if(description === ''){
+         setDescriptionError(true)
+         setNameError(false)
+      }else{
+      setNameError(false)
+      setDescriptionError(false)
+      const newDeckObject = {
         id: deckid,
         DeckName: deckName,
         TotalCards: Cards.filter(card => card.DeckId === deckid).length,
@@ -19,6 +29,7 @@ const DeckDetails = ({Decks, Cards, deckSetter, deckid, cardsSetter, updateStat}
        updateStat(2, updatedDeckArray.length)
        navigate("/")
     }
+   }
     const placeid ='dddddd'
 
     const cancelCreateDeck = (id) => {
@@ -41,12 +52,12 @@ const DeckDetails = ({Decks, Cards, deckSetter, deckid, cardsSetter, updateStat}
         <label>
             Deck Name
             <input placeholder="Name your Deck" name="deckName" onChange={(e)=>setDeckName(e.target.value)} value={deckName} />
-           <p className="error-message">Enter a deck name</p>
+           <p style={{display:!toggleNameError?'none':'block'}} className="name-error error-message"><img src="/exclamation.png" className="error-img" alt="warning-icon"/> Enter a deck name</p>
         </label>
          <label>
             Desription
             <textarea placeholder="what is this deck about?" name="description" onChange={(e)=> setDescription(e.target.value)} value={description} />
-           <p className="error-message">Enter a deck description</p>
+           <p style={{display:!toggleDescriptionError?'none':'block'}} className="name-error error-message"><img src="/exclamation.png" className="error-img" alt="warning-icon"/> Enter a deck description</p>
         </label>
         <hr></hr>
         <p className="form-instructions">placeholder text</p>
