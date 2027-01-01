@@ -1,19 +1,28 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from "react-router";
-const DeckDetails = ({Decks, Cards, deckSetter, deckid, cardsSetter, updateStat}) =>{
+const DeckDetails = ({Decks, Cards, deckSetter, deckid, cardsSetter, updateStat, noCardsError,  setNoCardsError}) =>{
     const [deckName, setDeckName] = useState('');
     const [description, setDescription] = useState('');
     const [toggleNameError, setNameError] = useState(false);
     const [toggleDescriptionError, setDescriptionError] = useState(false);
     const navigate = useNavigate()
-    
+    console.log(noCardsError)
+    const hasCards = Cards.some(card => card.DeckId === deckid);
+    console.log(hasCards)
     const createNewDeck = ( deckName, description,) => {
-      if(deckName === ''){
+      if(description === '' && deckName === '' && hasCards === false){
          setNameError(true)
-         setDescriptionError(false)
+         setDescriptionError(true)
+         setNoCardsError(true)
       }else if(description === ''){
          setDescriptionError(true)
          setNameError(false)
+      }else if(deckName === ''){
+         setDescriptionError(false);
+         setNameError(true);
+      }else if(hasCards === false){
+         setNoCardsError(true);
+         console.log(noCardsError)
       }else{
       setNameError(false)
       setDescriptionError(false)
@@ -51,12 +60,12 @@ const DeckDetails = ({Decks, Cards, deckSetter, deckid, cardsSetter, updateStat}
      <form class="save-deck-form">
         <label>
             Deck Name
-            <input placeholder="Name your Deck" name="deckName" onChange={(e)=>setDeckName(e.target.value)} value={deckName} />
+            <input style={{borderColor:!toggleNameError?'rgba(216, 203, 179, 0.2)':'#FF7A6B'}} placeholder="Name your Deck" name="deckName" onChange={(e)=>setDeckName(e.target.value)} value={deckName} />
            <p style={{display:!toggleNameError?'none':'block'}} className="name-error error-message"><img src="/exclamation.png" className="error-img" alt="warning-icon"/> Enter a deck name</p>
         </label>
          <label>
             Desription
-            <textarea placeholder="what is this deck about?" name="description" onChange={(e)=> setDescription(e.target.value)} value={description} />
+            <textarea style={{borderColor:!toggleDescriptionError?'rgba(216, 203, 179, 0.2)':'#FF7A6B'}} placeholder="what is this deck about?" name="description" onChange={(e)=> setDescription(e.target.value)} value={description} />
            <p style={{display:!toggleDescriptionError?'none':'block'}} className="name-error error-message"><img src="/exclamation.png" className="error-img" alt="warning-icon"/> Enter a deck description</p>
         </label>
         <hr></hr>

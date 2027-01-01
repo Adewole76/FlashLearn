@@ -1,10 +1,10 @@
 import DeckDetails from '../components/DeckDetails';
-import {useId} from 'react';
+import { useId } from 'react';
+import { useState } from 'react';
 import AddCard from '../components/AddCard';
 import '../styles/createDecks.css'
 const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter, userSetter, userStats, updateStat})=>{
-
-
+    const [noCardsError, setNoCardsError] = useState(false);
     const deckid = useId()
     const deckCardsList = () => {
         const deckCards = Cards.filter(card => card.DeckId === deckid)
@@ -20,6 +20,8 @@ const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter, userSetter, userStat
         deckid = {deckid}
         Decks={Decks} 
         deckSetter={deckSetter}
+        noCardsError = {noCardsError}
+        setNoCardsError = {setNoCardsError}
         Cards = {Cards}
         updateStat={updateStat}
         userStats={userStats}
@@ -30,6 +32,8 @@ const CreateDeck = ({Decks, deckSetter, Cards, cardsSetter, userSetter, userStat
         <AddCard 
         deckid = {deckid} 
         updateStat={updateStat}
+        noCardsError= {noCardsError}
+        setNoCardsError = {setNoCardsError}
         Cards = {Cards}
         deckCardsList = {deckCardsList}
         cardsSetter={cardsSetter}/>
