@@ -6,9 +6,7 @@ const DeckDetails = ({Decks, Cards, deckSetter, deckid, cardsSetter, updateStat,
     const [toggleNameError, setNameError] = useState(false);
     const [toggleDescriptionError, setDescriptionError] = useState(false);
     const navigate = useNavigate()
-    console.log(noCardsError)
     const hasCards = Cards.some(card => card.DeckId === deckid);
-    console.log(hasCards)
     const createNewDeck = ( deckName, description,) => {
       if(description === '' && deckName === '' && hasCards === false){
          setNameError(true)
@@ -22,7 +20,6 @@ const DeckDetails = ({Decks, Cards, deckSetter, deckid, cardsSetter, updateStat,
          setNameError(true);
       }else if(hasCards === false){
          setNoCardsError(true);
-         console.log(noCardsError)
       }else{
       setNameError(false)
       setDescriptionError(false)

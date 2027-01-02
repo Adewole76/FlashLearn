@@ -9,7 +9,6 @@ const AddCard = ({Cards, cardsSetter, deckid, updateStat, deckCardsList, noCards
         const uniqueCardId = crypto.randomUUID();
         return uniqueCardId
     }   
-    console.log(noCardsError);
     const particularCards = deckCardsList()
      const createNewCards = (frontOfCard, backOfCard) => {
         if(frontOfCard === '' && backOfCard === ''){
@@ -67,9 +66,12 @@ const AddCard = ({Cards, cardsSetter, deckid, updateStat, deckCardsList, noCards
             {particularCards.map((card) => (
                 <CardDescription
                 key={card.cardId}
+                cardID = {card.cardId}
                 frontOfCard={card.FrontOfCard}
                 backOfCard={card.BackOfCard}
                 cardIsknown={card.IsKnown}
+                cardSetter = {cardsSetter}
+                Cards={Cards}
                 />
             ))}
             </ul>
